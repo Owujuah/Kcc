@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Kcc Hotel · Modern luxury & comfort</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafafa;
+            color: #1e1e1e;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+            scroll-margin-top: 80px;
+        }
+
+        /* ---- scroll reveal animation ---- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: opacity, transform;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* stagger children */
+        .reveal-stagger > * {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal-stagger.active > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-stagger.active > *:nth-child(1) { transition-delay: 0.05s; }
+        .reveal-stagger.active > *:nth-child(2) { transition-delay: 0.15s; }
+        .reveal-stagger.active > *:nth-child(3) { transition-delay: 0.25s; }
+        .reveal-stagger.active > *:nth-child(4) { transition-delay: 0.35s; }
+
+        /* ---- header ---- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            z-index: 1000;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #1e1e1e;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #b88b4a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2b2b2b;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.2s ease;
+            letter-spacing: -0.2px;
+        }
+
+        .nav-links a:hover {
+            color: #b88b4a;
+        }
+
+        .btn-outline {
+            border: 1.5px solid #b88b4a;
+            background: transparent;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #b88b4a;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-outline:hover {
+            background: #b88b4a;
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            color: #1e1e1e;
+            cursor: pointer;
+        }
+
+        /* ---- HERO full screen with background image ---- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            width: 100%;
+            background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            color: white;
+            padding: 0;
+            margin-top: 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 100%);
+            z-index: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -1.2px;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.92;
+            margin-bottom: 2.5rem;
+            max-width: 560px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #b88b4a;
+            border: none;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 8px 20px rgba(184, 139, 74, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: #a0753b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            color: white;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            color: white;
+            opacity: 0.75;
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ---- section titles ---- */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.75rem;
+            color: #1e1e1e;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #5a5a5a;
+            margin-bottom: 3rem;
+            max-width: 650px;
+        }
+
+        /* ---- about ---- */
+        .about {
+            background: #ffffff;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            color: #1e1e1e;
+        }
+
+        .about-text p {
+            color: #4a4a4a;
+            margin-bottom: 1.2rem;
+            font-size: 1.02rem;
+            line-height: 1.6;
+        }
+
+        .about-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1.8rem;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-weight: 500;
+            color: #1e1e1e;
+        }
+
+        .highlight-item i {
+            color: #b88b4a;
+            font-size: 1.3rem;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 32px;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.06);
+            background: #e9e9e9;
+        }
+
+        /* ---- dining ---- */
+        .dining {
+            background: #fafafa;
+        }
+
+        .dining-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .dining-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f0f0f0;
+            transition: transform 0.2s, box-shadow 0.25s;
+        }
+
+        .dining-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.06);
+        }
+
+        .dining-icon {
+            font-size: 2.2rem;
+            color: #b88b4a;
+            margin-bottom: 1rem;
+        }
+
+        .dining-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1e1e1e;
+        }
+
+        .dining-card p {
+            color: #5e5e5e;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .dining-detail {
+            font-size: 0.9rem;
+            color: #b88b4a;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* ---- rooms ---- */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .room-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            border: 1px solid #f0f0f0;
+        }
+
+        .room-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .room-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            background: #e9e9e9;
+        }
+
+        .room-info {
+            padding: 1.8rem 1.6rem 1.8rem;
+        }
+
+        .room-type {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: #1e1e1e;
+        }
+
+        .room-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #b88b4a;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .room-price small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #7a7a7a;
+            margin-left: 0.25rem;
+        }
+
+        .room-desc {
+            color: #5e5e5e;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .room-card .btn-outline {
+            width: 100%;
+            text-align: center;
+            padding: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .reserve-note {
+            background: #f6f2eb;
+            padding: 1.5rem 2rem;
+            border-radius: 50px;
+            margin-top: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            border: 1px solid #e7ddd0;
+        }
+
+        .reserve-note p {
+            font-weight: 500;
+            font-size: 1.1rem;
+            color: #1e1e1e;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .reserve-note i {
+            color: #b88b4a;
+            font-size: 1.6rem;
+        }
+
+        .reserve-phone {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #b88b4a;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .reserve-phone i {
+            font-size: 1.4rem;
+            margin-right: 0.5rem;
+        }
+
+        /* ---- management ---- */
+        .management {
+            background: #ffffff;
+        }
+
+        .management-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .manager-card {
+            text-align: center;
+            background: #fafafa;
+            padding: 2rem 1rem 1.8rem;
+            border-radius: 32px;
+            transition: all 0.2s;
+            border: 1px solid #f0f0f0;
+        }
+
+        .manager-card:hover {
+            background: white;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .manager-img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 0 auto 1.2rem;
+            display: block;
+            background: #ddd;
+            border: 4px solid white;
+            box-shadow: 0 10px 20px rgba(184, 139, 74, 0.15);
+        }
+
+        .manager-name {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 0.2rem;
+            color: #1e1e1e;
+        }
+
+        .manager-role {
+            color: #b88b4a;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        .manager-bio {
+            font-size: 0.9rem;
+            color: #5f5f5f;
+            line-height: 1.5;
+            padding: 0 0.3rem;
+        }
+
+        /* ---- footer ---- */
+        .footer {
+            background: #1e1e1e;
+            color: #e0e0e0;
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .footer-brand .logo {
+            color: white;
+            font-size: 2rem;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-brand p {
+            max-width: 280px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        .footer-contact h4, .footer-links h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            color: white;
+        }
+
+        .footer-contact p {
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-contact i {
+            width: 1.2rem;
+            color: #b88b4a;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-links a {
+            color: #c0c0c0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #b88b4a;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            margin-top: 2.5rem;
+            padding-top: 1.8rem;
+            text-align: center;
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        /* ---- responsive ---- */
+        @media (max-width: 900px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .nav-links {
+                gap: 1.5rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .about-img {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            section {
+                padding: 3.5rem 0;
+            }
+            .header {
+                padding: 0.7rem 0;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 1.5rem 0;
+                gap: 1.2rem;
+                box-shadow: 0 20px 30px rgba(0, 0, 0, 0.05);
+                border-bottom: 1px solid #eee;
+                z-index: 999;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-wrapper {
+                position: relative;
+            }
+            .hero {
+                height: 100vh;
+                min-height: 560px;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .reserve-note {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.8rem 1.5rem;
+            }
+            .reserve-note p {
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+            .management-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+            .dining-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-img {
+                height: 240px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+            .hero-cta {
+                flex-direction: column;
+            }
+            .reserve-phone {
+                font-size: 1.3rem;
+            }
+            .manager-img {
+                width: 110px;
+                height: 110px;
+            }
+            .about-text h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- header -->
+    <header class="header">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">Kcc<span>.</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#dining">Dining</a></li>
+                <li><a href="#rooms">Rooms</a></li>
+                <li><a href="#management">Management</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" class="btn-outline" style="padding: 0.5rem 1.3rem;">Reserve</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO full screen with background hotel image -->
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Experience modern comfort at Kcc Hotel</h1>
+                    <p>Contemporary rooms, warm hospitality, and a prime location — everything you need for a perfect stay.</p>
+                    <div class="hero-cta">
+                        <a href="#rooms" class="btn-primary">View rooms & prices</a>
+                        <a href="#contact" class="btn-secondary">Contact us</a>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator" id="scrollIndicator">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="about reveal">
+            <div class="container">
+                <h2 class="section-title">About Kcc Hotel</h2>
+                <p class="section-subtitle">A modern haven where comfort meets style.</p>
+
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h3>Welcome to Kcc — your home away from home</h3>
+                        <p>Located in the heart of the city, Kcc Hotel combines contemporary design with warm, attentive service. Whether you're traveling for business or leisure, our spacious rooms and thoughtful amenities ensure a relaxing stay.</p>
+                        <p>From our on-site restaurants and bars to our dedicated management team, every detail is crafted to make your experience unforgettable.</p>
+                        <div class="about-highlights">
+                            <div class="highlight-item"><i class="fas fa-wifi"></i> Free high-speed Wi-Fi</div>
+                            <div class="highlight-item"><i class="fas fa-utensils"></i> On-site dining & bars</div>
+                            <div class="highlight-item"><i class="fas fa-car"></i> Free parking</div>
+                        </div>
+                    </div>
+                    <img class="about-img" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80" alt="Kcc Hotel exterior and lobby" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- DINING: restaurants and bars -->
+        <section id="dining" class="dining reveal">
+            <div class="container">
+                <h2 class="section-title">Restaurants & Bars</h2>
+                <p class="section-subtitle">Savor flavors from around the world — or unwind with a crafted cocktail.</p>
+
+                <div class="dining-grid reveal-stagger">
+                    <div class="dining-card">
+                        <div class="dining-icon"><i class="fas fa-utensils"></i></div>
+                        <h3>The Kcc Grill</h3>
+                        <p>Our signature restaurant serving grilled specialties, fresh salads, and local favorites in a warm atmosphere.</p>
+                        <div class="dining-detail"><i class="far fa-clock"></i> Open 6:30 AM – 10:30 PM</div>
+                    </div>
+                    <div class="dining-card">
+                        <div class="dining-icon"><i class="fas fa-pizza-slice"></i></div>
+                        <h3>Terrace Bistro</h3>
+                        <p>Casual all-day dining with an international menu, perfect for lunch meetings or relaxed dinners.</p>
+                        <div class="dining-detail"><i class="far fa-clock"></i> Open 11:00 AM – 11:00 PM</div>
+                    </div>
+                    <div class="dining-card">
+                        <div class="dining-icon"><i class="fas fa-glass-martini-alt"></i></div>
+                        <h3>The Lobby Bar</h3>
+                        <p>Craft cocktails, fine wines, and a cozy ambiance. Join us for happy hour every evening.</p>
+                        <div class="dining-detail"><i class="far fa-clock"></i> Open 4:00 PM – 1:00 AM</div>
+                    </div>
+                    <div class="dining-card">
+                        <div class="dining-icon"><i class="fas fa-wine-glass-alt"></i></div>
+                        <h3>Sky Lounge</h3>
+                        <p>Rooftop bar with panoramic city views, light bites, and live music on weekends.</p>
+                        <div class="dining-detail"><i class="far fa-clock"></i> Open 5:00 PM – 2:00 AM</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROOMS -->
+        <section id="rooms" style="background: #fafafa;" class="reveal">
+            <div class="container">
+                <h2 class="section-title">Rooms & Suites</h2>
+                <p class="section-subtitle">Each room is designed with your comfort in mind. Prices per night, taxes included.</p>
+
+                <div class="rooms-grid reveal-stagger">
+                    <div class="room-card">
+                        <img class="room-img" src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Deluxe Queen Room" loading="lazy">
+                        <div class="room-info">
+                            <h3 class="room-type">Deluxe Queen</h3>
+                            <div class="room-price">$189 <small>/ night</small></div>
+                            <p class="room-desc">Spacious room with a queen bed, work desk, and city view. Perfect for solo travelers or couples.</p>
+                            <button class="btn-outline reserve-btn" data-room="Deluxe Queen">Call to reserve</button>
+                        </div>
+                    </div>
+
+                    <div class="room-card">
+                        <img class="room-img" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80" alt="Executive King Room" loading="lazy">
+                        <div class="room-info">
+                            <h3 class="room-type">Executive King</h3>
+                            <div class="room-price">$249 <small>/ night</small></div>
+                            <p class="room-desc">Extra space, king bed, lounge chair, and premium amenities. Ideal for business or extended stays.</p>
+                            <button class="btn-outline reserve-btn" data-room="Executive King">Call to reserve</button>
+                        </div>
+                    </div>
+
+                    <div class="room-card">
+                        <img class="room-img" src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80" alt="Family Suite" loading="lazy">
+                        <div class="room-info">
+                            <h3 class="room-type">Family Suite</h3>
+                            <div class="room-price">$329 <small>/ night</small></div>
+                            <p class="room-desc">Two connected rooms, one king and two twin beds, plus a seating area. Great for families.</p>
+                            <button class="btn-outline reserve-btn" data-room="Family Suite">Call to reserve</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reserve-note">
+                    <p><i class="fas fa-phone-alt"></i> To reserve a room, please call us directly:</p>
+                    <a href="tel:+15551234567" class="reserve-phone"><i class="fas fa-phone"></i> +1 (555) 123-4567</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- MANAGEMENT (after rooms) -->
+        <section id="management" class="management reveal">
+            <div class="container">
+                <h2 class="section-title">Management team</h2>
+                <p class="section-subtitle">Meet the people who make your stay exceptional.</p>
+
+                <div class="management-grid reveal-stagger">
+                    <div class="manager-card">
+                        <img class="manager-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" alt="General Manager" loading="lazy">
+                        <h3 class="manager-name">James Carter</h3>
+                        <div class="manager-role">General Manager</div>
+                        <p class="manager-bio">With 15 years in hospitality, James ensures every guest feels at home.</p>
+                    </div>
+                    <div class="manager-card">
+                        <img class="manager-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Operations Director" loading="lazy">
+                        <h3 class="manager-name">Elena Rodriguez</h3>
+                        <div class="manager-role">Operations Director</div>
+                        <p class="manager-bio">Elena oversees daily operations and guest services with a smile.</p>
+                    </div>
+                    <div class="manager-card">
+                        <img class="manager-img" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=300&q=80" alt="Guest Relations Manager" loading="lazy">
+                        <h3 class="manager-name">David Kim</h3>
+                        <div class="manager-role">Guest Relations</div>
+                        <p class="manager-bio">David is your go-to person for local tips and special requests.</p>
+                    </div>
+                    <div class="manager-card">
+                        <img class="manager-img" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80" alt="Head of Housekeeping" loading="lazy">
+                        <h3 class="manager-name">Sophie Martin</h3>
+                        <div class="manager-role">Housekeeping Manager</div>
+                        <p class="manager-bio">Sophie leads the team that keeps our rooms spotless and comfortable.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- footer / contact -->
+        <footer id="contact" class="footer reveal">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-brand">
+                        <div class="logo">Kcc<span>.</span></div>
+                        <p>Modern comfort in the heart of the city. We look forward to hosting you.</p>
+                    </div>
+                    <div class="footer-contact">
+                        <h4>Contact</h4>
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Kcc Avenue, City Center</p>
+                        <p><i class="fas fa-phone-alt"></i> <a href="tel:+15551234567" style="color: #e0e0e0; text-decoration: none;">+1 (555) 123-4567</a></p>
+                        <p><i class="fas fa-envelope"></i> stay@kcchotel.com</p>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Quick links</h4>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#dining">Dining</a></li>
+                            <li><a href="#rooms">Rooms & prices</a></li>
+                            <li><a href="#management">Management</a></li>
+                            <li><a href="#" id="footerReserve">Reserve (call)</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="copyright">
+                    &copy; 2025 Kcc Hotel. All rights reserved.
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        (function() {
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            if (menuToggle) {
+                menuToggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    navLinks.classList.toggle('active');
+                    const icon = menuToggle.querySelector('i');
+                    if (navLinks.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+            }
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.classList.remove('active');
+                    const icon = menuToggle?.querySelector('i');
+                    if (icon) {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+            });
+
+            // Reserve buttons
+            const reserveButtons = document.querySelectorAll('.reserve-btn');
+            reserveButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const room = this.getAttribute('data-room') || 'a room';
+                    alert(`To reserve the ${room}, please call us at +1 (555) 123-4567. Our team will assist you.`);
+                });
+            });
+
+            const footerReserve = document.getElementById('footerReserve');
+            if (footerReserve) {
+                footerReserve.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('Please call +1 (555) 123-4567 to make a reservation.');
+                });
+            }
+
+            const navReserveBtn = document.querySelector('.nav-links .btn-outline');
+            if (navReserveBtn) {
+                navReserveBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('To reserve a room, please call +1 (555) 123-4567.');
+                });
+            }
+
+            // Close mobile menu on outside click
+            document.addEventListener('click', function(event) {
+                if (!navLinks.contains(event.target) && !menuToggle.contains(event.target) && navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    const icon = menuToggle.querySelector('i');
+                    if (icon) {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+
+            // Scroll reveal animation using Intersection Observer
+            const revealElements = document.querySelectorAll('.reveal');
+            const staggerElements = document.querySelectorAll('.reveal-stagger');
+
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            const staggerObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        staggerObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+            staggerElements.forEach(el => staggerObserver.observe(el));
+
+            // Scroll indicator click -> scroll to about
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            if (scrollIndicator) {
+                scrollIndicator.addEventListener('click', function() {
+                    document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
